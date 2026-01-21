@@ -142,7 +142,8 @@ unshiftProxy
 unshiftProxy = I.unshiftProxy
 
 -- | Add two 'Finite's.
-add :: forall n m. Finite n -> Finite m -> Finite (n + m)
+add :: forall n m. (1 <= n, 1 <= m)
+    => Finite n -> Finite m -> Finite (n + m - 1)
 add = I.add
 
 -- | Subtract two 'Finite's. Returns 'Left' for negative results, and 'Right'

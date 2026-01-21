@@ -860,13 +860,13 @@ prop_shiftProxy_unshiftProxy = forType $ \(_ :: Proxy a) ->
 prop_valid_add = forType $ \(_ :: Proxy a) ->
     forPositiveLimit @a $ \n (_ :: Proxy n) ->
     forPositiveLimit @a $ \m (_ :: Proxy m) ->
-    unsafeWithKnownIntegral @(n + m) @a (n + m) $
+    unsafeWithKnownIntegral @(n + m - 1) @a (n + m) $
     property $ \(Edgy x :: Edgy a n) (Edgy y :: Edgy a m) ->
     isValidFinite $ add x y
 prop_getFinite_add = forType $ \(_ :: Proxy a) ->
     forPositiveLimit @a $ \n (_ :: Proxy n) ->
     forPositiveLimit @a $ \m (_ :: Proxy m) ->
-    unsafeWithKnownIntegral @(n + m) @a (n + m) $
+    unsafeWithKnownIntegral @(n + m - 1) @a (n + m) $
     property $ \(Edgy x :: Edgy a n) (Edgy y :: Edgy a m) ->
     getFinite (add x y) === getFinite x + getFinite y
 

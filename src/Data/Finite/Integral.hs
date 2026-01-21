@@ -234,8 +234,8 @@ unshiftProxy _ (Finite x)
 
 -- | Add two 'Finite's.
 add
-    :: forall n m a. (SaneIntegral a, Limited a (n + m))
-    => Finite a n -> Finite a m -> Finite a (n + m)
+    :: forall n m a. (SaneIntegral a, Limited a (n + m - 1))
+    => Finite a n -> Finite a m -> Finite a (n + m - 1)
 add (Finite x) (Finite y) = Finite $ x + y
 {-# INLINABLE add #-}
 
