@@ -890,13 +890,13 @@ prop_sub_Left_0 = forType $ \(_ :: Proxy a) ->
 prop_valid_multiply = forType $ \(_ :: Proxy a) ->
     forPositiveLimit @a $ \n (_ :: Proxy n) ->
     forPositiveLimit @a $ \m (_ :: Proxy m) ->
-    unsafeWithKnownIntegral @(n GHC.TypeLits.* m) @a (n * m) $
+    unsafeWithKnownIntegral @(((n - 1) GHC.TypeLits.* (m - 1)) + 1) @a (n * m) $
     property $ \(Edgy x :: Edgy a n) (Edgy y :: Edgy a m) ->
     isValidFinite $ multiply x y
 prop_getFinite_multiply = forType $ \(_ :: Proxy a) ->
     forPositiveLimit @a $ \n (_ :: Proxy n) ->
     forPositiveLimit @a $ \m (_ :: Proxy m) ->
-    unsafeWithKnownIntegral @(n GHC.TypeLits.* m) @a (n * m) $
+    unsafeWithKnownIntegral @(((n - 1) GHC.TypeLits.* (m - 1)) + 1) @a (n * m) $
     property $ \(Edgy x :: Edgy a n) (Edgy y :: Edgy a m) ->
     getFinite (multiply x y) === getFinite x * getFinite y
 

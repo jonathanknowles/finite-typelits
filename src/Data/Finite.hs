@@ -152,7 +152,9 @@ sub :: forall n m. Finite n -> Finite m -> Either (Finite m) (Finite n)
 sub = I.sub
 
 -- | Multiply two 'Finite's.
-multiply :: forall n m. Finite n -> Finite m -> Finite (n GHC.TypeLits.* m)
+multiply
+  :: forall n m. (1 <= n, 1 <= m)
+  => Finite n -> Finite m -> Finite (((n - 1) GHC.TypeLits.* (m - 1)) + 1)
 multiply = I.multiply
 
 -- | 'Left'-biased (left values come first) disjoint union of finite sets.

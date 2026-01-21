@@ -251,8 +251,11 @@ sub (Finite x) (Finite y)
 
 -- | Multiply two 'Finite's.
 multiply
-    :: forall n m a. (SaneIntegral a, Limited a (n GHC.TypeLits.* m))
-    => Finite a n -> Finite a m -> Finite a (n GHC.TypeLits.* m)
+    :: forall n m a.
+        (SaneIntegral a, Limited a (((n - 1) GHC.TypeLits.* (m - 1)) + 1))
+    => Finite a n
+    -> Finite a m
+    -> Finite a (((n - 1) GHC.TypeLits.* (m - 1)) + 1)
 multiply (Finite x) (Finite y) = Finite $ x * y
 {-# INLINABLE multiply #-}
 
